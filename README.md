@@ -1,8 +1,56 @@
 # BarGout
 
-Walk-in waitlist and table timers for a wine bar. Hebrew, RTL, installable on tablets (PWA).
+**Walk-in waitlist and table timers for a 45-seat wine bar that takes no reservations.** It replaces the paper list at the door: staff see who is waiting, which table is about to free up, and who fits it next. Guests join from their own phone with a QR code.
 
-See [SPEC.md](SPEC.md) for the full product spec.
+The interface is in Hebrew (RTL) and installs on tablets as a PWA.
+
+![Floor map: every table and bar stool in its real position, coloured by how long the group has been sitting](docs/screenshots/floor-map.png)
+
+*Screenshots show the built-in demo evening. All names and phone numbers are made up.*
+
+## What it does
+
+### Waitlist
+
+![Waitlist: four groups in line, with WhatsApp and seat buttons](docs/screenshots/waitlist.png)
+
+- Add a group by hand, or let guests add themselves by QR.
+- **WhatsApp** opens a ready-written "your table is ready" message and starts a 10-minute hold countdown.
+- Each group shows a table or bar seats that fit it right now.
+
+### Floor map and timers
+
+- The map is drawn to match the real room: 11 tables and 12 bar stools. Staff can edit it by dragging.
+- In busy mode every group has a 2-hour limit: **green** up to 1:30, **yellow** from 1:30, **red** from 1:50.
+- A dashed outline means the table asked for the bill, so it will be free soon.
+
+| Tap a free table: seat the next group that fits | Tap a taken table: bill, move or free |
+|---|---|
+| ![Seating a group at a free table](docs/screenshots/seat-group.png) | ![Actions for an occupied table](docs/screenshots/table-actions.png) |
+
+### Guest page
+
+Guests scan the code at the door. There is nothing to install and no account to create, and they never see other guests' names or numbers.
+
+| 1. Join | 2. Live place in line | 3. Table is ready |
+|---|---|---|
+| ![Join form](docs/screenshots/guest-join.png) | ![Place in line](docs/screenshots/guest-position.png) | ![Table ready with countdown](docs/screenshots/guest-called.png) |
+
+### Privacy
+
+"End of night" deletes every name and phone number. Only anonymous statistics (times, group size, outcome) are kept.
+
+## Built with
+
+| Part | Choice |
+|---|---|
+| Frontend | React, TypeScript, Vite |
+| UI | Tailwind CSS v4, shadcn/ui components |
+| Backend | Firebase Firestore and Auth, with access enforced in [`firestore.rules`](firestore.rules) |
+| App | PWA with an offline cache |
+| Tests | Vitest, plus security-rule tests on the Firestore emulator |
+
+See [SPEC.md](SPEC.md) for the full product spec and data model.
 
 ## Run locally
 
@@ -94,7 +142,7 @@ npm test
 npm run test:rules
 ```
 
-`npm test` runs the matching and phone tests. `npm run test:rules` starts the Firestore emulator and checks the security rules.
+`npm test` runs the unit tests (seating matches, timers, phone numbers, layout editing, end of night, guest errors). `npm run test:rules` starts the Firestore emulator and checks the security rules.
 
 ## Scripts
 
@@ -105,6 +153,6 @@ npm run test:rules
 | `npm run preview` | Serve the production build |
 | `npm run lint` | Lint with oxlint |
 
-## Deploy
+## Alternative: Vercel
 
-Vercel, from this GitHub repo. Add the `VITE_FIREBASE_*` variables in the Vercel project settings.
+The repo also includes a `vercel.json` for deploying from GitHub to Vercel. Add the `VITE_FIREBASE_*` variables in the Vercel project settings.
